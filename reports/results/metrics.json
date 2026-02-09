@@ -1,0 +1,9 @@
+{
+  "n_rows": 10862,
+  "n_features": 19,
+  "split_ratio_train": 0.8,
+  "baseline_mae": 83.98711458812701,
+  "baseline_rmse": 139.0073115836824,
+  "model_mae": 3.077811780947998,
+  "model_rmse": 9.338118768659871
+}
