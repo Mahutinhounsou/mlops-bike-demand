@@ -1,0 +1,18 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Données générées
+data/processed/
+data/features/
+
+# Modèles
+models/*.joblib
+
+# Résultats
+reports/figures/
+reports/results/
+
+# Jupyter
+.ipynb_checkpoints/
