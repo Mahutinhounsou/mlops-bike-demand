@@ -27,9 +27,20 @@ def main(input_path: str, model_path: str, metrics_path: str) -> None:
     df = pd.read_parquet(in_path).sort_values("datetime")
 
     target = "count"
-    drop_cols = ["datetime", target]
+    # Colonnes à exclure (fuite de données + non explicatives)
+    drop_cols = [
+    "datetime",
+    target,
+    "casual",
+    "registered"]
     X = df.drop(columns=[c for c in drop_cols if c in df.columns])
     y = df[target]
+    print("✅ df colonnes:", df.columns.tolist())
+    print("✅ drop_cols:", drop_cols)
+    print("✅ X colonnes:", X.columns.tolist())
+    print("✅ Colonnes interdites encore dans X ?",
+      [c for c in ["casual", "registered", "count", "datetime"] if c in X.columns])
+
 
     # Split temporel (pas de shuffle)
     n = len(df)

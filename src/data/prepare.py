@@ -19,6 +19,10 @@ def main(input_path: str, output_path: str) -> None:
     # 3) Sécurité : enlever doublons éventuels
     df = df.drop_duplicates(subset=["datetime"])
 
+    # 3bis) Supprimer les colonnes qui causent une fuite de données
+    leakage_cols = ["casual", "registered"]
+    df = df.drop(columns=leakage_cols, errors="ignore")
+
     # 4) Sauvegarder la version préparée
     df.to_parquet(out_path, index=False)
 
